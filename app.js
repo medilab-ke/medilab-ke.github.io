@@ -1,4 +1,4 @@
-const SECRET_PRO_CODE = "MEDPHARM2027";
+﻿const SECRET_PRO_CODE = "MEDPHARM2027";
 let isProUser = localStorage.getItem("drugcalc_pro") === "true";
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get("unlock") === SECRET_PRO_CODE) {
@@ -119,7 +119,7 @@ function calculateDose() {
     outputSection.classList.remove("hidden");
     document.getElementById("selectedDrugHeader").textContent = `${selectedDrug.inn_name} (${selectedDrug.category})`;
     document.getElementById("calculatedOutput").innerHTML = `?? Pro Drug (${DRUG_DATABASE.length} Total Drugs)`;
-    document.getElementById("calculatedDetails").innerHTML = `<p style="margin:8px 0;">Unlock all <strong>${DRUG_DATABASE.length} drugs</strong> & full monographs offline.</p><a href="https://selar.co" target="_blank" style="display:inline-block;background:#0f4c81;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:bold;margin-right:8px;">Buy Pro (M-Pesa / Card)</a><button onclick="promptProCode()" style="background:#e2e8f0;color:#0f172a;border:none;padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer;">Enter Code</button>`;
+    document.getElementById("calculatedDetails").innerHTML = `<p style="margin:8px 0;">Unlock all <strong>${DRUG_DATABASE.length} drugs</strong> & full monographs offline.</p><a href="https://selar.com/p59147sd11" target="_blank" style="display:inline-block;background:#0f4c81;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;font-weight:bold;margin-right:8px;">Buy Pro (M-Pesa / Card)</a><button onclick="promptProCode()" style="background:#e2e8f0;color:#0f172a;border:none;padding:10px 14px;border-radius:6px;font-weight:bold;cursor:pointer;">Enter Code</button>`;
     return;
   }
   outputSection.classList.remove("hidden");
@@ -180,7 +180,7 @@ if (selectedDrug.protocol_only) {
     const amountToGive = (singleDoseMg / mgPerUnit) * volPerUnit;
     const roundedAmount = formUnit === "mL" ? amountToGive.toFixed(1) : amountToGive.toFixed(2);
     document.getElementById("calculatedOutput").textContent = `Give ${roundedAmount} ${formUnit} (${Math.round(singleDoseMg)} mg) every ${freqHours} hours`;
-    document.getElementById("calculatedDetails").innerHTML = `<strong>Total Daily Dose:</strong> ${Math.round(totalDailyMg)} mg/day (${dosesPerDay} doses/24h) • <strong>Stock:</strong> ${mgPerUnit} mg per ${volPerUnit} ${formUnit}<br><span style="color:var(--muted)">${ruleNote}</span>`;
+    document.getElementById("calculatedDetails").innerHTML = `<strong>Total Daily Dose:</strong> ${Math.round(totalDailyMg)} mg/day (${dosesPerDay} doses/24h) â€¢ <strong>Stock:</strong> ${mgPerUnit} mg per ${volPerUnit} ${formUnit}<br><span style="color:var(--muted)">${ruleNote}</span>`;
     if ((formUnit === "tablet" || formUnit === "capsule") && amountToGive % 0.5 !== 0) {
       addAlert("warn", `<strong>Formulation Notice:</strong> ${roundedAmount} ${formUnit} is an uneven fraction. Consider switching to an oral liquid/suspension for accurate dosing.`);
     }
@@ -236,9 +236,9 @@ document.addEventListener("click", async (e) => {
   } else {
     alert(
       "To install DrugCalc on Windows / Mobile:\n\n" +
-      "• Windows (Chrome / Edge): Click the Install icon (⊕) on the right side of the browser address bar, or click Menu (⋮) → Save and share → Install page as app.\n" +
-      "• Android: Tap Menu (⋮) → Install app.\n" +
-      "• iPhone: Tap Share → Add to Home Screen."
+      "â€¢ Windows (Chrome / Edge): Click the Install icon (âŠ•) on the right side of the browser address bar, or click Menu (â‹®) â†’ Save and share â†’ Install page as app.\n" +
+      "â€¢ Android: Tap Menu (â‹®) â†’ Install app.\n" +
+      "â€¢ iPhone: Tap Share â†’ Add to Home Screen."
     );
   }
 });
@@ -256,3 +256,4 @@ const isStandalone = window.matchMedia("(display-mode: standalone)").matches;
 if (isIOS && !isStandalone && installBtn) {
   installBtn.style.display = "inline-flex";
 }
+
