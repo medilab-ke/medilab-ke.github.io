@@ -58,6 +58,7 @@ with open(csv_file, mode="r", encoding="utf-8-sig", errors="replace") as f:
                         "max_daily_mg": float(row["adult_max_daily_mg"])
                     }
                 },
+                "protocol_only": (float(row["adult_single_mg"]) == 0 and float(row["ped_mg_kg"]) == 0),
                 "presets": parse_presets(row["presets"]),
                 "monograph": {
                     "indications": parse_list(row["indications"]),
